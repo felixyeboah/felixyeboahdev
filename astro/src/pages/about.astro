@@ -11,7 +11,13 @@ import { fmtDate, getPosts } from '@/lib/site/posts';
 const [calendar, activity] = await Promise.all([getCalendar(), getActivity(3)]);
 const latest = getPosts()[0];
 const n = (x: number) => x.toLocaleString('en-US');
-const day = (iso: string) => fmtDate(new Date(`${iso}T00:00:00Z`));
+/* GitHub's wording: "72 contributions on December 7th" */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ordinal = (d: number) => d + (d % 100 >= 11 && d % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][d % 10] || 'th');
+const tip = (count: number, iso: string) => {
+    const date = new Date(`${iso}T00:00:00Z`);
+    return `${count ? n(count) : 'No'} contribution${count === 1 ? '' : 's'} on ${MONTHS[date.getUTCMonth()]} ${ordinal(date.getUTCDate())}`;
+};
 ---
 
 <Site title="About" description="A software developer, and a life-long learner. Self-taught, based in Accra." section="about" wide>
@@ -103,11 +109,12 @@ const day = (iso: string) => fmtDate(new Date(`${iso}T00:00:00Z`));
                 {calendar.weeks.map((week) => (
                   <span class="gh-week" aria-hidden="true">
                     {week.map((d) =>
-                      d ? <span class="gh-day" data-l={d.level} title={`${d.count ? n(d.count) : 'No'} contribution${d.count === 1 ? '' : 's'} on ${day(d.date)}`}></span> : <span class="gh-day gh-day--none"></span>,
+                      d ? <span class="gh-day" data-l={d.level} data-tip={tip(d.count, d.date)}></span> : <span class="gh-day gh-day--none"></span>,
                     )}
                   </span>
                 ))}
               </div>
+              <div class="gh-tip" role="tooltip" hidden></div>
               <p class="muted gh-total">{n(calendar.total)} contributions in the last year</p>
             </section>
           )}
@@ -145,6 +152,36 @@ const day = (iso: string) => fmtDate(new Date(`${iso}T00:00:00Z`));
       </aside>
       </div>
 </Site>
+
+<script is:inline>
+  /* one tooltip for the whole graph (the graph clips its overflow, so it lives outside it) */
+  (() => {
+    const graph = document.querySelector('.gh-graph');
+    const tip = document.querySelector('.gh-tip');
+    if (!graph || !tip) return;
+    let current = null;
+    const hide = () => { tip.hidden = true; current = null; };
+    const show = (cell) => {
+      if (cell === current) return;
+      current = cell;
+      tip.textContent = cell.dataset.tip;
+      tip.hidden = false;
+      const r = cell.getBoundingClientRect();
+      const w = tip.offsetWidth;
+      const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${r.top - tip.offsetHeight - 8}px`;
+      /* the arrow keeps pointing at the square when the bubble is pushed in from an edge */
+      tip.style.setProperty('--arrow', `${r.left + r.width / 2 - left}px`);
+    };
+    graph.addEventListener('pointerover', (e) => {
+      const cell = e.target.closest('[data-tip]');
+      cell ? show(cell) : hide();
+    });
+    graph.addEventListener('pointerleave', hide);
+    addEventListener('scroll', hide, { passive: true });
+  })();
+</script>
 
 <style is:global>
       /* portrait: 3:4 source shown 3:2 so it sits inside the reading column */
@@ -213,6 +250,28 @@ const day = (iso: string) => fmtDate(new Date(`${iso}T00:00:00Z`));
       .gh-day[data-l="3"] { background: color-mix(in srgb, var(--ink) 68%, var(--page)); }
       .gh-day[data-l="4"] { background: var(--ink); }
       .gh-total { margin-top: var(--s-3); font-size: var(--t-sm); }
+
+      .gh-tip {
+        position: fixed;
+        z-index: 20;
+        padding: var(--s-1) var(--s-2);
+        border-radius: 6px;
+        background: var(--ink);
+        color: var(--page);
+        font-size: var(--t-xs);
+        line-height: 1.4;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .gh-tip::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: var(--arrow, 50%);
+        border: 5px solid transparent;
+        border-top-color: var(--ink);
+        transform: translateX(-50%);
+      }
 
       .aside-list > li + li { margin-top: var(--s-1); }
       .aside-list a {

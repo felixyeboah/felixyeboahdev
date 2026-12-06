@@ -17,6 +17,7 @@
   margin: 0 auto;
   padding: 0 var(--s-5);
 }
+.column--wide { max-width: calc(1080px + 2 * var(--s-5)); }
 
 /* ---------- header ---------- */
 .site-header {

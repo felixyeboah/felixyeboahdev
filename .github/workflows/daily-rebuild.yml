@@ -1,0 +1,27 @@
+# Rebuilds the site on Vercel once a day so the GitHub activity on /about stays current
+# (the site is static; that data is fetched at build time).
+# Needs the repo secret VERCEL_DEPLOY_HOOK: a deploy hook for the main branch, created in
+# Vercel → Project → Settings → Git → Deploy Hooks.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # 05:17 UTC every day
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::The VERCEL_DEPLOY_HOOK secret is not set."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --retry 3 -X POST "$HOOK"

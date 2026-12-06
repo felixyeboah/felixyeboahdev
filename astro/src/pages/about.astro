@@ -103,7 +103,7 @@ const tip = (count: number, iso: string) => {
       <aside class="about-aside" aria-label="GitHub activity and latest writing">
         <div class="about-aside__inner">
           {calendar && (
-            <section aria-labelledby="gh-title">
+            <section class="gh" aria-labelledby="gh-title">
               <h2 id="gh-title">GitHub activity</h2>
               <div class="gh-graph" role="img" aria-label={`${n(calendar.total)} contributions in the last year`}>
                 {calendar.weeks.map((week) => (
@@ -154,11 +154,14 @@ const tip = (count: number, iso: string) => {
 </Site>
 
 <script is:inline>
-  /* one tooltip for the whole graph (the graph clips its overflow, so it lives outside it) */
+  /* one tooltip for the whole graph (the graph clips its overflow, so it lives outside it).
+     It is placed against its section, not the viewport: the page's load animation leaves a
+     transform on an ancestor, which would turn position: fixed into a position inside that ancestor. */
   (() => {
     const graph = document.querySelector('.gh-graph');
     const tip = document.querySelector('.gh-tip');
-    if (!graph || !tip) return;
+    const box = tip && tip.closest('.gh');
+    if (!graph || !tip || !box) return;
     let current = null;
     const hide = () => { tip.hidden = true; current = null; };
     const show = (cell) => {
@@ -167,19 +170,21 @@ const tip = (count: number, iso: string) => {
       tip.textContent = cell.dataset.tip;
       tip.hidden = false;
       const r = cell.getBoundingClientRect();
+      const b = box.getBoundingClientRect();
       const w = tip.offsetWidth;
-      const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
-      tip.style.left = `${left}px`;
-      tip.style.top = `${r.top - tip.offsetHeight - 8}px`;
+      const mid = r.left + r.width / 2;
+      /* centred on the square, kept 8px inside the viewport */
+      const left = Math.min(Math.max(8, mid - w / 2), document.documentElement.clientWidth - w - 8);
+      tip.style.left = `${left - b.left}px`;
+      tip.style.top = `${r.top - b.top - tip.offsetHeight - 8}px`;
       /* the arrow keeps pointing at the square when the bubble is pushed in from an edge */
-      tip.style.setProperty('--arrow', `${r.left + r.width / 2 - left}px`);
+      tip.style.setProperty('--arrow', `${mid - left}px`);
     };
     graph.addEventListener('pointerover', (e) => {
       const cell = e.target.closest('[data-tip]');
       cell ? show(cell) : hide();
     });
     graph.addEventListener('pointerleave', hide);
-    addEventListener('scroll', hide, { passive: true });
   })();
 </script>
 
@@ -251,8 +256,11 @@ const tip = (count: number, iso: string) => {
       .gh-day[data-l="4"] { background: var(--ink); }
       .gh-total { margin-top: var(--s-3); font-size: var(--t-sm); }
 
+      .gh { position: relative; }
       .gh-tip {
-        position: fixed;
+        position: absolute;
+        top: 0;
+        left: 0;
         z-index: 20;
         padding: var(--s-1) var(--s-2);
         border-radius: 6px;

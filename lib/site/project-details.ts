@@ -1242,7 +1242,7 @@ export const DETAILS: Record<string, ProjectDetail> = {
             src: '/assets/case/uavops-s0.jpg',
             w: 2160,
             h: 1350,
-            url: 'uavops.vercel.app',
+            url: 'uavops.com',
             alt: 'UAVOps homepage: “Make Better Decisions with Reliable Aerial Data” under a hovering drone, with a survey area drawn over the landscape and industry tabs below',
         },
         brief: {
@@ -1278,11 +1278,11 @@ export const DETAILS: Record<string, ProjectDetail> = {
             title: ['The same switcher,', 'on a phone.'],
             aside: ['Desktop 1440', 'Mobile 390'],
             desktop: '/assets/case/uavops-s0.jpg',
-            url: 'uavops.vercel.app',
+            url: 'uavops.com',
             mobile: '/assets/case/uavops-mobile.jpg',
             alt: 'UAVOps on a phone: the drone, “Make Better Decisions with Reliable Aerial Data” and the industry tabs',
             sr: 'UAVOps on desktop and on a phone.',
-            cap: ['Start a project and Book a call, on desktop and phone', 'uavops.vercel.app, live'],
+            cap: ['Start a project and Book a call, on desktop and phone', 'uavops.com, live'],
         },
         notes: {
             label: 'On the site',
@@ -1299,13 +1299,13 @@ export const DETAILS: Record<string, ProjectDetail> = {
         gallery: {
             label: 'The site',
             title: ['Problem, method,', 'services.'],
-            aside: ['Five screens', 'from uavops.vercel.app'],
+            aside: ['Five screens', 'from uavops.com'],
             items: [
-                { src: '/assets/case/uavops-s2.jpg', w: 2160, h: 1350, alt: '“Planning”: a survey grid illustration beside a processed site map and mission-planning software', cap: 'Plan, collect, process', note: 'Home', span: 12, bar: 'uavops.vercel.app' },
-                { src: '/assets/case/uavops-s1.jpg', w: 2160, h: 1350, alt: '“Decisions Are Only as Good as the Data Behind Them”: cards on limited visibility, slow data collection and data that doesn’t drive action', cap: 'The problem', note: 'Home', span: 6, bar: 'uavops.vercel.app' },
-                { src: '/assets/case/uavops-s3.jpg', w: 2160, h: 1350, alt: 'Services hero: “Aerial Data, Tailored to Your Mission” over a quadcopter against the sky', cap: 'Services', note: '/services', span: 6, bar: 'uavops.vercel.app/services' },
-                { src: '/assets/case/uavops-s4.jpg', w: 2160, h: 1350, alt: 'Service lines for aerial data, infrastructure monitoring and environmental work beside a terrain image and a deliverables panel', cap: 'Service lines', note: '/services', span: 6, bar: 'uavops.vercel.app/services' },
-                { src: '/assets/case/uavops-s5.jpg', w: 2160, h: 1350, alt: 'Resources: a featured article on 2026 drone data trends above the latest blog posts', cap: 'Resources', note: '/resources', span: 6, bar: 'uavops.vercel.app/resources' },
+                { src: '/assets/case/uavops-s2.jpg', w: 2160, h: 1350, alt: '“Planning”: a survey grid illustration beside a processed site map and mission-planning software', cap: 'Plan, collect, process', note: 'Home', span: 12, bar: 'uavops.com' },
+                { src: '/assets/case/uavops-s1.jpg', w: 2160, h: 1350, alt: '“Decisions Are Only as Good as the Data Behind Them”: cards on limited visibility, slow data collection and data that doesn’t drive action', cap: 'The problem', note: 'Home', span: 6, bar: 'uavops.com' },
+                { src: '/assets/case/uavops-s3.jpg', w: 2160, h: 1350, alt: 'Services hero: “Aerial Data, Tailored to Your Mission” over a quadcopter against the sky', cap: 'Services', note: '/services', span: 6, bar: 'uavops.com/services' },
+                { src: '/assets/case/uavops-s4.jpg', w: 2160, h: 1350, alt: 'Service lines for aerial data, infrastructure monitoring and environmental work beside a terrain image and a deliverables panel', cap: 'Service lines', note: '/services', span: 6, bar: 'uavops.com/services' },
+                { src: '/assets/case/uavops-s5.jpg', w: 2160, h: 1350, alt: 'Resources: a featured article on 2026 drone data trends above the latest blog posts', cap: 'Resources', note: '/resources', span: 6, bar: 'uavops.com/resources' },
             ],
         },
         theme: {

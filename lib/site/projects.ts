@@ -236,5 +236,28 @@ const ALL_PROJECTS: Project[] = [
 // Public numbering stays consecutive so next-project navigation follows this list.
 export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !p.draft).map((p, index) => ({ ...p, order: index + 1 }));
 
+/* Built for fun. Listed under "Side projects" on the landing and /work; each links straight to its live site,
+   so there is no case study and no number. */
+export type SideProject = Pick<Project, 'name' | 'category' | 'url' | 'domain' | 'cover' | 'desc'>;
+
+export const SIDE_PROJECTS: SideProject[] = [
+    {
+        name: "CodeSketch",
+        category: "Learn to code",
+        url: "https://codesketchd.vercel.app/",
+        domain: "codesketchd.vercel.app",
+        cover: "/assets/covers/codesketch.jpg",
+        desc: "Nine programming languages taught with animated sketches, a cast of cartoon animals and code you can run in the browser.",
+    },
+    {
+        name: "Lumen",
+        category: "Photo editor",
+        url: "https://lumenlooks.vercel.app/",
+        domain: "lumenlooks.vercel.app",
+        cover: "/assets/covers/lumen.jpg",
+        desc: "A darkroom in a browser tab. Kodak, Fuji and VHS looks, and your photos are never uploaded.",
+    },
+];
+
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 export const pad2 = (n: number) => String(n).padStart(2, '0');

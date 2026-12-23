@@ -2,7 +2,7 @@
 import { coverThumb } from '../lib/covers';
 import Site from '../layouts/Site.astro';
 import { getPosts } from '@/lib/site/posts';
-import { PROJECTS, pad2 } from '@/lib/site/projects';
+import { PROJECTS, SIDE_PROJECTS, pad2 } from '@/lib/site/projects';
 
 /* The first six projects get a thumbnail row; the rest are one-line rows. */
 const featured = PROJECTS.slice(0, 6);
@@ -81,6 +81,21 @@ const EXPERIENCE = [
                 <li>
                     <a class="row" href={`/work/${p.slug}`}>
                         <span class="num mono">{pad2(p.order)}</span>
+                        <span class="label">
+                            <span class="name"><span class="u">{p.name}</span></span>
+                            <span class="cat">{p.category}</span>
+                        </span>
+                        <span class="domain mono">{p.domain}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+
+        <h3>Side projects</h3>
+        <ul class="ruled">
+            {SIDE_PROJECTS.map((p) => (
+                <li>
+                    <a class="row row-side" href={p.url} rel="noopener">
                         <span class="label">
                             <span class="name"><span class="u">{p.name}</span></span>
                             <span class="cat">{p.category}</span>

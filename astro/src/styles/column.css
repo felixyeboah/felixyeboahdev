@@ -267,6 +267,8 @@ h1 .role {
 .row .name { font-weight: 500; }
 .row .cat { font-size: var(--t-sm); color: var(--muted); }
 .row .domain { color: var(--muted); text-align: right; }
+/* no number column: side projects are not numbered */
+.row-side { grid-template-columns: minmax(0, 1fr) auto; }
 
 /* ---------- experience ---------- */
 .xp {
@@ -338,6 +340,8 @@ main > :nth-child(2) { animation-delay: 120ms; }
     row-gap: 2px;
   }
   .row .domain { grid-column: 2; text-align: left; }
+  .row-side { grid-template-columns: minmax(0, 1fr); }
+  .row-side .domain { grid-column: 1; }
 
   .xp { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
   .xp .years { order: 2; }

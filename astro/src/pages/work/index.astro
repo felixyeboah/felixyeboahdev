@@ -1,7 +1,7 @@
 ---
 import { coverThumb } from '../../lib/covers';
 import Site from '../../layouts/Site.astro';
-import { GROUPS, PROJECTS, pad2 } from '@/lib/site/projects';
+import { GROUPS, PROJECTS, SIDE_PROJECTS, pad2 } from '@/lib/site/projects';
 ---
 
 <Site title="Work" description="Products, stores and sites designed and built by Felix Yeboah - Jefferson." section="work">
@@ -38,6 +38,29 @@ import { GROUPS, PROJECTS, pad2 } from '@/lib/site/projects';
                                     <span class="cat">{p.category}</span>
                                 </span>
                                 <span class="num mono">{pad2(p.order)}</span>
+                            </span>
+                            <span class="feature-desc">{p.desc}</span>
+                            <span class="domain mono">{p.domain}</span>
+                        </span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </section>
+
+    <section aria-labelledby="side-title">
+        <h2 id="side-title">Side projects</h2>
+        <ul class="ruled">
+            {SIDE_PROJECTS.map((p) => (
+                <li>
+                    <a class="feature" href={p.url} rel="noopener">
+                        <span class="thumb">
+                            <img {...coverThumb(p.cover)} width="1600" height="1000" alt="" loading="lazy" />
+                        </span>
+                        <span class="feature-body">
+                            <span class="feature-title">
+                                <span class="name"><span class="u">{p.name}</span></span>
+                                <span class="cat">{p.category}</span>
                             </span>
                             <span class="feature-desc">{p.desc}</span>
                             <span class="domain mono">{p.domain}</span>

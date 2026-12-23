@@ -113,6 +113,18 @@ const ALL_PROJECTS: Project[] = [
     },
     {
         order: 7,
+        slug: "kaejee",
+        name: "Kaejee",
+        category: "Online groceries",
+        group: "commerce",
+        url: "https://kaejee.com/",
+        domain: "kaejee.com",
+        cover: "/assets/covers/kaejee.jpg",
+        featured: false,
+        desc: "Rice, oils, tins, snacks and drinks, delivered across Ghana or picked up in Dome or Tema.",
+    },
+    {
+        order: 7,
         slug: "dasheen-atelier",
         name: "Dasheen Atelier",
         category: "Fashion",

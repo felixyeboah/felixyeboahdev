@@ -1,9 +1,9 @@
 ---
 import Site from '../layouts/Site.astro';
-import { PROJECTS, pad2 } from '@/lib/site/projects';
+import { PROJECTS, SELECTED, pad2 } from '@/lib/site/projects';
 
 /* Roles and dates are from content/resume and the previous Résumé page. */
-const selected = PROJECTS.slice(0, 6);
+const selected = PROJECTS.filter((p) => p.slug === 'reevit' || SELECTED.includes(p.slug));
 ---
 
 <Site title="Résumé" description="Felix Yeboah - Jefferson: software engineer and UI/UX designer in Accra. Experience, skills and selected work.">

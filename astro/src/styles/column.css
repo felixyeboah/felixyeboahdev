@@ -113,6 +113,8 @@ a { color: inherit; }
 /* ---------- sections ---------- */
 main > section { margin-top: var(--s-9); }
 main > .intro { margin-top: var(--s-8); }
+/* its h3 brings its own space */
+main > .more-work { margin-top: 0; }
 
 h2 {
   font-size: var(--t-md);

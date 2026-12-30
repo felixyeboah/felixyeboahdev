@@ -2,11 +2,21 @@
 import { coverThumb } from '../lib/covers';
 import Site from '../layouts/Site.astro';
 import { getPosts } from '@/lib/site/posts';
-import { PROJECTS, SIDE_PROJECTS, pad2 } from '@/lib/site/projects';
+import { PROJECTS, SELECTED, SIDE_PROJECTS, STUDIO, pad2 } from '@/lib/site/projects';
 
-/* The first six projects get a thumbnail row; the rest are one-line rows. */
-const featured = PROJECTS.slice(0, 6);
-const more = PROJECTS.slice(6);
+const bySlug = (slug: string) => {
+    const project = PROJECTS.find((p) => p.slug === slug);
+    if (!project) throw new Error(`Landing project not found: ${slug}`);
+    return project;
+};
+const caseRow = (slug: string) => ({ ...bySlug(slug), href: `/work/${slug}`, tag: undefined });
+/* Thumbnail rows: what I'm building, then the selected work. Every other project is a one-line row. */
+const opening = new Date() < new Date(STUDIO.opens.date);
+const sections = [
+    { id: 'building', title: 'Building', rows: [{ ...STUDIO, href: STUDIO.url, tag: opening ? STUDIO.opens.label : undefined }, caseRow('reevit')] },
+    { id: 'work', title: 'Selected work', rows: SELECTED.map(caseRow) },
+];
+const more = PROJECTS.filter((p) => p.slug !== 'reevit' && !SELECTED.includes(p.slug));
 
 /* The landing's hand-picked writing list; a few titles are shortened for the landing (same list as the Next app). */
 const PICKS: Array<[slug: string, title?: string]> = [
@@ -46,35 +56,40 @@ const EXPERIENCE = [
         </ul>
     </section>
 
-    <section id="work" aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <ul class="ruled">
-            {featured.map((p, i) => (
-                <li>
-                    <a class="feature" href={`/work/${p.slug}`}>
-                        <span class="thumb">
-                            <img
-                                {...coverThumb(p.cover)}
-                                width="1600"
-                                height="1000"
-                                alt=""
-                                loading={i < 3 ? 'eager' : 'lazy'}
-                                fetchpriority={i === 0 ? 'high' : undefined}
-                            />
-                        </span>
-                        <span class="feature-body">
-                            <span class="feature-title">
-                                <span class="name"><span class="u">{p.name}</span></span>
-                                <span class="cat">{p.category}</span>
+    {sections.map((s, n) => (
+        <section id={s.id} aria-labelledby={`${s.id}-title`}>
+            <h2 id={`${s.id}-title`}>{s.title}</h2>
+            <ul class="ruled">
+                {s.rows.map((p, i) => (
+                    <li>
+                        <a class="feature" href={p.href} rel={p.href.startsWith('/') ? undefined : 'noopener'}>
+                            <span class="thumb">
+                                <img
+                                    {...coverThumb(p.cover)}
+                                    width="1600"
+                                    height="1000"
+                                    alt=""
+                                    loading={n === 0 || i === 0 ? 'eager' : 'lazy'}
+                                    fetchpriority={n === 0 && i === 0 ? 'high' : undefined}
+                                />
                             </span>
-                            <span class="feature-desc">{p.desc}</span>
-                            <span class="domain mono">{p.domain}</span>
-                        </span>
-                    </a>
-                </li>
-            ))}
-        </ul>
+                            <span class="feature-body">
+                                <span class="feature-title">
+                                    <span class="name"><span class="u">{p.name}</span></span>
+                                    <span class="cat">{p.category}</span>
+                                    {p.tag && <span class="tag">{p.tag}</span>}
+                                </span>
+                                <span class="feature-desc">{p.desc}</span>
+                                <span class="domain mono">{p.domain}</span>
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ))}
 
+    <section class="more-work" aria-label="More work">
         <h3>More</h3>
         <ul class="ruled">
             {more.map((p) => (

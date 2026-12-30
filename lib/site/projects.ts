@@ -1,4 +1,5 @@
-/* Portfolio projects, latest first. This list is the source for every project index.
+/* Portfolio projects: Reevit, then the selected work (SELECTED), then the rest, latest first.
+   This list is the source for every project index.
    `draft` excludes a project from public indexes and case-study routes.
    `featured` = landing tiles. `group` = work-index filter (?cat=products|commerce|drones|brands).
    Per-project case-study content lives in project-details.ts. */
@@ -29,18 +30,6 @@ export const GROUPS: Array<[ProjectGroup, string]> = [
 const ALL_PROJECTS: Project[] = [
     {
         order: 1,
-        slug: "harbour-price",
-        name: "Harbour Price",
-        category: "Commerce platform",
-        group: "commerce",
-        url: "https://harbourprice.com/",
-        domain: "harbourprice.com",
-        cover: "/assets/covers/harbour-price.jpg",
-        featured: true,
-        desc: "Four counters, one basket. A complete commerce platform for groceries, hot meals, in-store sales and delivery in Accra.",
-    },
-    {
-        order: 2,
         slug: "reevit",
         name: "Reevit",
         category: "Payments",
@@ -52,28 +41,28 @@ const ALL_PROJECTS: Project[] = [
         desc: "Payments that don't miss. When one provider goes down, the next one picks up and your customers never notice.",
     },
     {
-        order: 3,
-        slug: "miss-cookie-spices",
-        name: "Miss Cookie Spices",
-        category: "E-commerce",
+        order: 2,
+        slug: "harbour-price",
+        name: "Harbour Price",
+        category: "Commerce platform",
         group: "commerce",
-        url: "https://misscookieghana.com/",
-        domain: "misscookieghana.com",
-        cover: "/assets/covers/miss-cookie.jpg",
+        url: "https://harbourprice.com/",
+        domain: "harbourprice.com",
+        cover: "/assets/covers/harbour-price.jpg",
         featured: true,
-        desc: "Premium Ghanaian spices and cooking ingredients, with a storefront built for mobile money.",
+        desc: "Four counters, one basket. A complete commerce platform for groceries, hot meals, in-store sales and delivery in Accra.",
     },
     {
-        order: 4,
-        slug: "css",
-        name: "CSS",
-        category: "Technology agency",
-        group: "brands",
-        url: "https://techbycss.com/",
-        domain: "techbycss.com",
-        cover: "/assets/covers/css.jpg",
-        featured: true,
-        desc: "Technology that connects you to your customers. Software, payments, USSD and SMS, plus the networks and security a business runs on.",
+        order: 3,
+        slug: "blavior",
+        name: "Blavior",
+        category: "Real estate",
+        group: "products",
+        url: "https://blavior.com/",
+        domain: "blavior.com",
+        cover: "/assets/covers/blavior.jpg",
+        featured: false,
+        desc: "Property to buy and rent in Ghana, from checked agents, with a consultant on hand to search for you.",
     },
     {
         order: 4,
@@ -89,6 +78,30 @@ const ALL_PROJECTS: Project[] = [
     },
     {
         order: 5,
+        slug: "miss-cookie-spices",
+        name: "Miss Cookie Spices",
+        category: "E-commerce",
+        group: "commerce",
+        url: "https://misscookieghana.com/",
+        domain: "misscookieghana.com",
+        cover: "/assets/covers/miss-cookie.jpg",
+        featured: true,
+        desc: "Premium Ghanaian spices and cooking ingredients, with a storefront built for mobile money.",
+    },
+    {
+        order: 6,
+        slug: "css",
+        name: "CSS",
+        category: "Technology agency",
+        group: "brands",
+        url: "https://techbycss.com/",
+        domain: "techbycss.com",
+        cover: "/assets/covers/css.jpg",
+        featured: true,
+        desc: "Technology that connects you to your customers. Software, payments, USSD and SMS, plus the networks and security a business runs on.",
+    },
+    {
+        order: 7,
         slug: "drobotix",
         name: "Drobotix",
         category: "Ag-Tech Drones",
@@ -100,7 +113,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "Drone technology, training and support that help farmers spray and survey at scale.",
     },
     {
-        order: 6,
+        order: 8,
         slug: "studio-theon",
         name: "Studio Theon",
         category: "Agency",
@@ -112,7 +125,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "A creative digital agency site with a storefront for seasonal souvenirs and gifts.",
     },
     {
-        order: 7,
+        order: 9,
         slug: "kaejee",
         name: "Kaejee",
         category: "Online groceries",
@@ -124,7 +137,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "Rice, oils, tins, snacks and drinks, delivered across Ghana or picked up in Dome or Tema.",
     },
     {
-        order: 7,
+        order: 10,
         slug: "dasheen-atelier",
         name: "Dasheen Atelier",
         category: "Fashion",
@@ -136,7 +149,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "Made-to-measure bridal and traditional wear, finished by hand in Accra.",
     },
     {
-        order: 8,
+        order: 11,
         slug: "dronehub",
         name: "Dronehub",
         category: "Drone sales & services",
@@ -148,7 +161,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "Selling and servicing drones for consumer, enterprise and agriculture in Ghana.",
     },
     {
-        order: 9,
+        order: 12,
         slug: "uavops",
         name: "UAVOps",
         category: "Aerial data intelligence",
@@ -160,19 +173,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "High-precision aerial intelligence that helps organisations make faster, safer and better-informed decisions.",
     },
     {
-        order: 10,
-        slug: "blavior",
-        name: "Blavior",
-        category: "Real estate",
-        group: "products",
-        url: "https://blavior.com/",
-        domain: "blavior.com",
-        cover: "/assets/covers/blavior.jpg",
-        featured: false,
-        desc: "Property to buy and rent in Ghana, from checked agents, with a consultant on hand to search for you.",
-    },
-    {
-        order: 11,
+        order: 13,
         slug: "the-rumson",
         name: "The Rumson",
         category: "Restaurant",
@@ -184,7 +185,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "Elevated Ghanaian comfort food in the heart of Labone, with online ordering for dine-in, takeaway and delivery.",
     },
     {
-        order: 12,
+        order: 14,
         slug: "7even-sports-group",
         name: "7even Sports Group",
         category: "Sports club",
@@ -196,7 +197,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "Empowering Ghana's grassroots athletes through leagues, development programmes and global exposure.",
     },
     {
-        order: 14,
+        order: 15,
         slug: "the-arck-interior",
         name: "The Arck Interior LTD",
         category: "Interior design",
@@ -208,7 +209,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "Thoughtfully designed kitchens and living spaces that reflect your personality and style.",
     },
     {
-        order: 15,
+        order: 16,
         slug: "desmond-weds-akyeamaa",
         name: "Desmond Weds Akyeamaa",
         category: "Wedding",
@@ -220,7 +221,7 @@ const ALL_PROJECTS: Project[] = [
         desc: "A wedding site for Desmond and Akyeamaa to share their love story with invited guests.",
     },
     {
-        order: 16,
+        order: 17,
         slug: "undisciplined",
         name: "Undisciplined",
         category: "Education",
@@ -258,6 +259,20 @@ export const SIDE_PROJECTS: SideProject[] = [
         desc: "A darkroom in a browser tab. Kodak, Fuji and VHS looks, and your photos are never uploaded.",
     },
 ];
+
+/* The landing's "Selected work", in this order. */
+export const SELECTED = ['harbour-price', 'blavior', 'waytu'];
+
+/* The studio. `opens` shows as a tag until that day; the daily rebuild then drops it. */
+export const STUDIO = {
+    name: 'Rei Labs',
+    category: 'Studio',
+    url: 'https://thereilabs.com/',
+    domain: 'thereilabs.com',
+    cover: '/assets/covers/rei-labs.jpg',
+    desc: 'My studio for design, motion and software in Accra.',
+    opens: { date: '2027-01-01', label: 'Opening 1 January 2027' },
+};
 
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 export const pad2 = (n: number) => String(n).padStart(2, '0');
